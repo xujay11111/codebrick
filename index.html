@@ -33,6 +33,9 @@
           <span class="live-dot-mini" id="nav-live-dot"></span>
           <span data-i18n="nav.live">Live &amp; Archive</span> <span class="tab-pill" id="tab-live-count">0</span>
         </button>
+        <button class="nav-tab" data-tab="v42" role="tab" aria-selected="false">
+          <span data-i18n="nav.v42">V4 &amp; BrickDojo-10k</span> <span class="tab-pill" id="tab-v42-count">10.9k+</span>
+        </button>
       </nav>
 
       <div class="topbar-actions">
@@ -81,6 +84,7 @@
 
             <div class="proj-cta-row">
               <button class="btn btn-glow" id="btn-hero-watch" type="button" data-i18n="cta.watch">▶ Watch Flagship Film</button>
+              <button class="btn btn-ghost" data-jump="v42" type="button" data-i18n="cta.v42">V4 5×5 &amp; BrickDojo-10k →</button>
               <button class="btn btn-ghost" data-jump="casebank" type="button" data-i18n="cta.explore">Explore 384 Tasks →</button>
               <button class="btn btn-ghost" id="btn-jump-lite" type="button" data-i18n="cta.lite">Lite Subset (100)</button>
               <button class="btn btn-ghost" data-jump="live" type="button" data-i18n="cta.live">Live Wall</button>
@@ -119,6 +123,9 @@
           </div>
         </div>
       </div>
+
+      <!-- 1B. CODEBRICK-V4 (5×5 BENCHMARK) & BRICKDOJO-V4 (10K+ TRAJECTORIES) FLAGSHIP BANNER -->
+      <section class="panel v42-home-banner" id="v42-home-banner" hidden></section>
 
       <!-- 2. CURATED 14-COLOR FLAGSHIP MARQUEE -->
       <div class="marquee-section">
@@ -214,12 +221,12 @@
         <div class="bento-grid" id="bento-grid"></div>
       </div>
 
-      <!-- 5. MULTI-EMBODIMENT 4-CARD MEDIA STRIP (DESKTOP 4-IN-A-ROW) -->
+      <!-- 5. MULTI-EMBODIMENT MEDIA STRIP -->
       <div class="embodiment-section" id="embodiment-section">
         <div class="section-header-inline">
           <div>
-            <span class="sec-kicker" data-i18n="emb.kicker">CROSS-EMBODIMENT MANIPULATION · 4 ROBOT PLATFORMS · HOVER TO PLAY</span>
-            <h2 data-i18n="emb.h2">Same Public RGB-D Interface Across Four Robot Morphologies</h2>
+            <span class="sec-kicker" data-i18n="emb.kicker">CROSS-EMBODIMENT MANIPULATION · HOVER TO PLAY</span>
+            <h2 data-i18n="emb.h2">Public RGB-D Control Across Robot Platforms</h2>
           </div>
           <button class="btn btn-sm btn-ghost" id="btn-jump-theater-reels" type="button" data-i18n="cta.allReels">All Studio Reels →</button>
         </div>
@@ -232,8 +239,8 @@
           <div class="panel-head">
             <div>
               <span class="sec-kicker" data-i18n="funnel.kicker">EMBODIMENT COVERAGE &amp; BIMANUAL COOPERATION</span>
-              <h2 data-i18n="funnel.h2">4-Embodiment Capability Funnel &amp; Dual-Arm Planning</h2>
-              <p data-i18n="funnel.lead">Zero-leakage geometric &amp; kinematic screening across all 4 hardware profiles, paired with general 3-stage TPG bimanual stabilization and 4-stage hardware calibration.</p>
+              <h2 data-i18n="funnel.h2">Cross-Embodiment Capability Funnel &amp; Dual-Arm Planning</h2>
+              <p data-i18n="funnel.lead">Zero-leakage geometric &amp; kinematic screening across configured hardware profiles, paired with general 3-stage TPG bimanual stabilization and 4-stage hardware calibration.</p>
             </div>
             <span class="prov-pill prov-pass" id="bimanual-badge">TPG 6/10 · R1 LITE 3/3 · SO-101 1/1</span>
           </div>
@@ -548,27 +555,24 @@
         <div class="filter-row">
           <div class="segmented" id="bp-pool-switch">
             <button class="seg-btn active" data-pool="ALL" type="button" data-i18n="bp.pool.all">All Pools</button>
+            <button class="seg-btn" data-pool="v42_whitelist" type="button" data-i18n="bp.pool.v42_whitelist">V4 Whitelist (1,040)</button>
+            <button class="seg-btn" data-pool="v42_dataset" type="button" data-i18n="bp.pool.v42_dataset">BrickDojo Pure-Real (2,088)</button>
             <button class="seg-btn" data-pool="casebank_v3" type="button" data-i18n="bp.pool.v3">Casebank-v3 (262)</button>
-            <button class="seg-btn" data-pool="crafted_microset" type="button" data-i18n="bp.pool.crafted">Crafted (64)</button>
+            <button class="seg-btn" data-pool="crafted_microset" type="button" data-i18n="bp.pool.crafted">Crafted (115)</button>
             <button class="seg-btn" data-pool="ldraw_creative" type="button" data-i18n="bp.pool.creative">Creative MOCs &amp; New</button>
             <button class="seg-btn" data-pool="omr_hd" type="button" data-i18n="bp.pool.omr">Real LEGO HD</button>
             <button class="seg-btn" data-pool="st2b_hd" type="button" data-i18n="bp.pool.st2b">ST2B HD (19 Cls)</button>
             <button class="seg-btn" data-pool="casebank_v1" type="button" data-i18n="bp.pool.v1">Casebank-v1</button>
-            <button class="seg-btn" data-pool="casebank_v2" type="button" data-i18n="bp.pool.v2">Casebank-v2</button>
-            <button class="seg-btn" data-pool="10k_train" type="button" data-i18n="bp.pool.10k">10k Archive</button>
           </div>
 
           <div class="segmented" id="bp-source-switch">
             <button class="seg-btn active" data-source="ALL" type="button" data-i18n="bp.src.all">All Sources</button>
             <button class="seg-btn" data-source="LDraw_OMR" type="button" data-i18n="bp.src.omr">Real LEGO · OMR</button>
+            <button class="seg-btn" data-source="LDraw_Forum_Official" type="button" data-i18n="bp.src.forum">Forum Official Sets</button>
             <button class="seg-btn" data-source="LDraw_Forum_MOC" type="button" data-i18n="bp.src.moc">Community MOC</button>
-            <button class="seg-btn" data-source="LDraw_Forum_Official" type="button" data-i18n="bp.src.forum">Forum New Sets</button>
             <button class="seg-btn" data-source="st2b_hd" type="button" data-i18n="bp.src.st2b">ST2B HD</button>
             <button class="seg-btn" data-source="crafted_microset" type="button" data-i18n="bp.src.crafted">Crafted</button>
-            <button class="seg-btn" data-source="StableText2Brick" type="button" data-i18n="bp.src.raw">ST2B Raw</button>
-            <button class="seg-btn" data-source="procedural_compact" type="button" data-i18n="bp.src.proc">Procedural</button>
-            <button class="seg-btn" data-source="workbenchmark" type="button" data-i18n="bp.src.wbm">WorkBenchMark</button>
-            <button class="seg-btn" data-source="custom_design" type="button" data-i18n="bp.src.custom">Custom</button>
+            <button class="seg-btn" data-source="StableText2Brick" type="button" data-i18n="bp.src.raw">StableText2Brick</button>
           </div>
         </div>
 
@@ -716,6 +720,182 @@
 
         <div class="run-grid" id="run-archive-grid"></div>
       </article>
+    </section>
+
+    <!-- ==================== TAB 4B: CODEBRICK-V4 (5×5 BENCHMARK) & BRICKDOJO-10K SHOWCASE ==================== -->
+    <section id="view-v42" class="view">
+      <div id="v42-root" class="v42-root"></div>
+    </section>
+
+    <!-- ==================== TAB 4: V4 READ-ONLY AUDIT & MATRIX ==================== -->
+    <section id="view-v4" class="view">
+      <div class="v4-head panel">
+        <div class="v4-head-copy">
+          <span class="sec-kicker" data-i18n="v4.kicker">V4 READ-ONLY GOVERNANCE · DEV PILOT · 5×4 STATIC MATRIX</span>
+          <h2 data-i18n="v4.h2">V4 Benchmark Audit &amp; Readiness Explorer</h2>
+          <p data-i18n="v4.lead">Strict read-only separation of mother blueprints, 100 unique pilot questions (never double-counting derived copies), 5×4 static conditions, unexecuted vs unknown execution states, and physical/training eligibility (split unlocked -> 0 training eligible). Restricted heldout/quarantined splits appear strictly as aggregate locked counts.</p>
+        </div>
+        <div class="v4-isolation-pills" id="v4-isolation-pills">
+          <span class="v4-iso-pill" data-i18n="v4.iso.devOnly">DEV-ONLY INDEX</span>
+          <span class="v4-iso-pill" data-i18n="v4.iso.heldoutZero">0 HELDOUT ROWS</span>
+          <span class="v4-iso-pill" id="v4-iso-physical-pill" data-i18n="v4.iso.physicalZero">PHYSICAL / TRAINING GUARD</span>
+        </div>
+      </div>
+
+      <div class="v4-error-banner panel" id="v4-error-banner" hidden></div>
+
+      <div class="v4-kpi-grid" id="v4-kpi-grid"></div>
+
+      <div class="v4-subtabs panel">
+        <div class="segmented" id="v4-subtab-bar" role="tablist" aria-label="V4 sections" data-i18n-aria-label="v4.subtabsAria">
+          <button class="seg-btn active" data-v4-panel="pilot" type="button" data-i18n="v4.tab.pilot">Dev Pilot (100 Questions &amp; Blocked)</button>
+          <button class="seg-btn" data-v4-panel="mothers" type="button" data-i18n="v4.tab.mothers">Mother Library &amp; 5×4 Matrix</button>
+          <button class="seg-btn" data-v4-panel="acceptance" type="button" data-i18n="v4.tab.acceptance">Legacy Acceptance vs Qualification</button>
+          <button class="seg-btn" data-v4-panel="comparisons" type="button" data-i18n="v4.tab.comparisons">Historical &amp; TCP Separate Drawer</button>
+        </div>
+        <span class="v4-subtab-note mono" id="v4-subtab-note"></span>
+      </div>
+
+      <!-- SUBPANEL 1: DEV PILOT QUESTIONS + STAGE SEPARATION + R1-LITE BLOCKED -->
+      <div class="v4-panel active" id="v4-panel-pilot">
+        <div class="v4-stage-strip" id="v4-stage-strip"></div>
+
+        <div class="v4-filters panel">
+          <div class="filter-row">
+            <input type="search" id="v4-pq-search" class="input-search" placeholder="Search logical_question_id, slot_id, catalog_id, family, gap reason…" data-i18n-placeholder="v4.pq.searchPh">
+            <select id="v4-pq-mother" class="select-input" aria-label="Filter by mother slot">
+              <option value="ALL" data-i18n="v4.pq.motherAll">All 20 Mother Slots</option>
+            </select>
+            <select id="v4-pq-task" class="select-input" aria-label="Filter by task type">
+              <option value="ALL" data-i18n="v4.pq.taskAll">All 5 Task Types</option>
+              <option value="assembly">assembly</option>
+              <option value="completion">completion</option>
+              <option value="remodel">remodel</option>
+              <option value="clearing">clearing</option>
+              <option value="repair">repair</option>
+            </select>
+            <select id="v4-pq-emb" class="select-input" aria-label="Filter by embodiment">
+              <option value="ALL" data-i18n="v4.pq.embAll">All 4 Embodiments</option>
+              <option value="panda_single_v1">panda_single_v1</option>
+              <option value="dual_panda_v1">dual_panda_v1</option>
+              <option value="r1lite_dual_v1">r1lite_dual_v1</option>
+              <option value="so101_single_v1">so101_single_v1</option>
+            </select>
+            <select id="v4-pq-gate" class="select-input" aria-label="Filter by CPU stage or physical status">
+              <option value="ALL" data-i18n="v4.pq.gateAll">All Stages (100)</option>
+              <option value="executed" data-i18n="v4.pq.gateExecuted">Executed (All Physical Runs)</option>
+              <option value="physical_verified" data-i18n="v4.pq.gatePhysicalVerified">Physical Verified</option>
+              <option value="executed_rejected" data-i18n="v4.pq.gateExecutedRejected">Rejected (All Executed)</option>
+              <option value="rejected_strict_fail" data-i18n="v4.pq.gateStrictFail">Rejected · Strict Fail (With Evidence)</option>
+              <option value="rejected_evidence_insufficient" data-i18n="v4.pq.gateEvidenceInsufficient">Rejected · Evidence Insufficient (Replay Skipped)</option>
+              <option value="executed_unknown" data-i18n="v4.pq.gateExecutedUnknown">Unknown (Acceptance Undetermined)</option>
+              <option value="unexecuted" data-i18n="v4.pq.gateUnexecuted">Unexecuted (Pending Physics)</option>
+              <option value="newly_unblocked" data-i18n="v4.pq.gateNewlyUnblocked">Newly Unblocked · R1-Lite Recheck</option>
+              <option value="blocked_r1lite" data-i18n="v4.pq.gateBlocked">Blocked · Dual-Arm CPU Gap</option>
+              <option value="cpu_ready" data-i18n="v4.pq.gateReady">CPU Adapted Ready</option>
+              <option value="dual_layout" data-i18n="v4.pq.gateDual">dual_layout Audited (63)</option>
+              <option value="so101_guard" data-i18n="v4.pq.gateGuard">SO-101 Repair Guard (6)</option>
+              <option value="remodel_copy" data-i18n="v4.pq.gateRemodel">remodel_copy Verified (20)</option>
+              <option value="round1_pending" data-i18n="v4.pq.gateR1Pending">Round-1 Pending Adaptation (69)</option>
+            </select>
+            <select id="v4-pq-overlap" class="select-input" aria-label="Filter by static training manifest provenance">
+              <option value="ALL" data-i18n="v4.pq.overlapAll">All Provenance</option>
+              <option value="static_manifest_hit" data-i18n="v4.pq.overlapStatic">Static Skill Manifest Hit</option>
+              <option value="multiturn_manifest_hit" data-i18n="v4.pq.overlapMultiturn">Multi-Turn Manifest Hit</option>
+              <option value="static_only_manifest" data-i18n="v4.pq.overlapStaticOnly">Static-Only Manifest Hit</option>
+              <option value="blocklist_restricted" data-i18n="v4.pq.overlapBlocklist">Blocklist-Restricted (Not Independent)</option>
+              <option value="audit_unknown" data-i18n="v4.pq.overlapUnknown">Provenance Unknown (No Audit)</option>
+            </select>
+            <label class="chip-toggle"><input type="checkbox" id="v4-pq-grouped" checked><span data-i18n="v4.pq.groupByMother">Group by Mother (20)</span></label>
+            <span class="filter-count mono" id="v4-pq-count">—</span>
+          </div>
+        </div>
+
+        <div id="v4-pilot-container"></div>
+      </div>
+
+      <!-- SUBPANEL 2: MOTHER BLUEPRINTS & 5x4 STATIC MATRIX (ON-DEMAND) -->
+      <div class="v4-panel" id="v4-panel-mothers" hidden>
+        <div class="v4-restricted-bar panel" id="v4-restricted-bar"></div>
+        <div class="v4-filters panel">
+          <div class="filter-row">
+            <input type="search" id="v4-m-search" class="input-search" placeholder="Search catalog_id, family_id, source, failure reason…" data-i18n-placeholder="v4.m.searchPh">
+            <select id="v4-m-split" class="select-input">
+              <option value="ALL" data-i18n="v4.m.splitAll">All Public Splits</option>
+              <option value="dev">dev</option>
+              <option value="train_hd">train_hd</option>
+              <option value="candidate">candidate</option>
+              <option value="unassigned">unassigned</option>
+            </select>
+            <select id="v4-m-disp" class="select-input">
+              <option value="ALL" data-i18n="v4.m.dispAll">All Dispositions</option>
+              <option value="retain">retain</option>
+              <option value="repairable">repairable</option>
+              <option value="pending_conversion">pending_conversion</option>
+              <option value="review_pending">review_pending</option>
+              <option value="reject">reject</option>
+            </select>
+            <select id="v4-m-lic" class="select-input">
+              <option value="ALL" data-i18n="v4.m.licAll">All Licenses</option>
+              <option value="permissive">permissive</option>
+              <option value="restricted">restricted</option>
+              <option value="unknown">unknown</option>
+            </select>
+            <label class="chip-toggle"><input type="checkbox" id="v4-m-analyzable" checked><span data-i18n="v4.m.analyzableOnly">Analyzable (2,899)</span></label>
+            <label class="chip-toggle"><input type="checkbox" id="v4-m-pilot-only"><span data-i18n="v4.m.pilotOnly">In Dev Pilot (20)</span></label>
+            <span class="filter-count mono" id="v4-m-count">—</span>
+          </div>
+        </div>
+        <div class="v4-mothers-grid" id="v4-mothers-grid"></div>
+        <div class="load-more-wrap" id="v4-m-more-wrap" hidden>
+          <button class="btn btn-ghost" id="v4-m-more-btn" type="button" data-i18n="v4.m.loadMore">Load More Mothers</button>
+        </div>
+      </div>
+
+      <!-- SUBPANEL 3: HISTORICAL ACCEPTANCE VS PILOT QUALIFICATION -->
+      <div class="v4-panel" id="v4-panel-acceptance" hidden>
+        <div class="v4-qual-split" id="v4-qual-split"></div>
+        <div class="v4-filters panel">
+          <div class="filter-row">
+            <input type="search" id="v4-acc-search" class="input-search" placeholder="Search legacy dev case_id, conflict reason…" data-i18n-placeholder="v4.acc.searchPh">
+            <select id="v4-acc-status" class="select-input">
+              <option value="ALL" data-i18n="v4.acc.statusAll">All Verdicts (196)</option>
+              <option value="Rejected">Rejected (87)</option>
+              <option value="Unknown">Unknown (109)</option>
+              <option value="Accepted">Accepted (0)</option>
+            </select>
+            <select id="v4-acc-cat" class="select-input">
+              <option value="ALL" data-i18n="v4.acc.catAll">All Categories</option>
+              <option value="A">A</option>
+              <option value="B">B</option>
+              <option value="C">C</option>
+              <option value="D">D</option>
+            </select>
+            <span class="filter-count mono" id="v4-acc-count">—</span>
+          </div>
+        </div>
+        <div class="panel table-wrap">
+          <table class="data-table" id="v4-acc-table">
+            <thead>
+              <tr>
+                <th data-i18n="v4.acc.col.case">Case ID</th>
+                <th data-i18n="v4.acc.col.cat">Category / Emb</th>
+                <th data-i18n="v4.acc.col.receipt">Source Receipt</th>
+                <th data-i18n="v4.acc.col.verdict">V4 Verdict</th>
+                <th data-i18n="v4.acc.col.histEng">Hist. Eng</th>
+                <th data-i18n="v4.acc.col.missing">Missing Fields</th>
+                <th data-i18n="v4.acc.col.train">Trainable</th>
+              </tr>
+            </thead>
+            <tbody id="v4-acc-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SUBPANEL 4: HISTORICAL & TCP SEGREGATED COMPARISONS -->
+      <div class="v4-panel" id="v4-panel-comparisons" hidden>
+        <div id="v4-comparisons-body"></div>
+      </div>
     </section>
   </main>
 
@@ -1187,6 +1367,8 @@
   <script>window.CODEBRICK_STATIC_MODE = true;</script>
   <script src="./blueprint3d.js"></script>
   <script src="./blueprints_tab.js"></script>
+  <script src="./v4_tab.js"></script>
+  <script src="./v42_showcase.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

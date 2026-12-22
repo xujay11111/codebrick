@@ -277,6 +277,8 @@
 
     if (tab === "casebank" && !state.cases.length) loadCases();
     if (tab === "blueprints") window.CodebrickBlueprintsTab?.onActivate?.();
+    if (tab === "v4") window.CodebrickV4Tab?.onActivate?.();
+    if (tab === "v42") window.CodebrickV42Showcase?.onActivate?.();
     if (tab === "live") {
       refreshLive(false);
       if (!state.attrLoaded[state.attrSource]) loadAttribution(false);
@@ -799,7 +801,7 @@
     };
   }
 
-  /* ==================== 5. MULTI-EMBODIMENT 4-CARD STRIP (4-IN-A-ROW) ==================== */
+  /* ==================== 5. MULTI-EMBODIMENT STRIP ==================== */
   function renderEmbodimentStrip(reels, freeze, upgrades) {
     const grid = $("embodiment-grid");
     if (!grid) return;
@@ -808,6 +810,7 @@
     const hw = (upgrades && upgrades.hardware_validation) || {};
     const tpg = (upgrades && upgrades.bimanual_tpg) || {};
 
+    const legacyReels = reels.filter((r) => r.id !== "reel_cross_fr3");
     const fPanda = funnelMap.panda_single_v1 || {};
     const fDual = funnelMap.dual_panda_v1 || {};
     const fR1 = funnelMap.r1lite_dual_v1 || {};
@@ -815,7 +818,7 @@
 
     const cards = [
       {
-        reel: byId.reel_action_b101 || byId.reel_scale_color14 || reels[0],
+        reel: byId.reel_action_b101 || byId.reel_scale_color14 || legacyReels[0],
         kicker: tr("emb.panda.kicker", "7-DOF SINGLE-ARM"),
         title: tr("emb.panda.title", "Franka Panda"),
         desc: tr("emb.panda.desc", "Primary precision benchmark executing 2–106 pc builds, 3.2 mm thin plates, and dual-batch replenishment under 80 N force guard."),
@@ -823,7 +826,7 @@
         statRight: tr("emb.panda.right", "2–106 pcs · 0.000 mm Drift"),
       },
       {
-        reel: byId.reel_blind_repair || byId.reel_cross_panda || reels[1],
+        reel: byId.reel_blind_repair || byId.reel_cross_panda || legacyReels[1],
         kicker: tr("emb.dual.kicker", "OPPOSED DUAL-ARM"),
         title: tr("emb.dual.title", "Dual Franka Panda"),
         desc: tr("emb.dual.desc", "Synchronized bimanual workspace partitioning, active lean-in hold stabilization, and non-crossing TPG repair planning."),
@@ -831,7 +834,7 @@
         statRight: tr("emb.dual.right", "TPG {a}/{b} Strict Pass", { a: tpg.strict_pass_count ?? 6, b: tpg.count ?? 10 }),
       },
       {
-        reel: byId.reel_cross_r1lite || byId.reel_cross_panda || reels[2] || reels[0],
+        reel: byId.reel_cross_r1lite || byId.reel_cross_panda || legacyReels[2] || legacyReels[0],
         kicker: tr("emb.r1.kicker", "DUAL 6-DOF HUMANOID"),
         title: tr("emb.r1.title", "Galaxea R1 Lite"),
         desc: tr("emb.r1.desc", "Locked ergonomic torso with dual A1X arms and 80 mm symmetrical jaws, unlocking the widest task geometry coverage."),
@@ -839,7 +842,7 @@
         statRight: tr("emb.r1.right", "{a}/{b} Closed-Loop Pass", { a: (hw.r1lite && hw.r1lite.strict_pass) ?? 3, b: (hw.r1lite && hw.r1lite.total) ?? 3 }),
       },
       {
-        reel: byId.reel_cross_so101 || byId.reel_model_design_skylight || reels[3] || reels[0],
+        reel: byId.reel_cross_so101 || byId.reel_model_design_skylight || legacyReels[3] || legacyReels[0],
         kicker: tr("emb.so.kicker", "OPEN-SOURCE 5-DOF"),
         title: tr("emb.so.title", "SO-101 Desktop Arm"),
         desc: tr("emb.so.desc", "Zero-change public RGB-D interface calibrated and transferred directly onto a low-cost open-source tabletop manipulator."),
@@ -848,6 +851,18 @@
       },
     ];
 
+    const fr3 = funnelMap.fr3_single_v1;
+    cards.push({
+      reel: byId.reel_cross_fr3,
+      kicker: tr("emb.panda.kicker", "7-DOF SINGLE-ARM"),
+      title: "Franka Research 3",
+      desc: tr("emb.fr3.desc", "FR3 with Franka Hand, head and wrist RGB-D cameras, and single-arm RUA control."),
+      statLeft: tr("emb.fr3.joints", "7 joints"),
+      statRight: tr("emb.fr3.cameras", "2 cameras"),
+      screening: fr3?.total_screened
+        ? [`${fr3.total_feasible} / ${fr3.total_screened}`, tr("emb.fr3.feasible", "Feasible in screening")]
+        : ["FR3", tr("emb.fr3.pending", "Screening pending")],
+    });
     grid.innerHTML = cards
       .map((c, idx) => {
         const r = c.reel || {};
@@ -855,7 +870,9 @@
         const provTxt = provenanceLabel(r.provenance, r.provenance_label);
         return `
         <article class="emb-card" data-emb-idx="${idx}" data-reel-id="${esc(r.id || "")}">
-          <div class="emb-media">
+          ${c.screening && !r.video_url
+            ? `<div class="emb-media emb-screening"><strong>${esc(c.screening[0])}</strong><span>${esc(c.screening[1])}</span></div>`
+            : `<div class="emb-media">
             ${
               r.video_url
                 ? `<video muted loop playsinline preload="metadata" ${r.poster_url ? `poster="${esc(r.poster_url)}"` : ""} src="${esc(r.video_url)}"></video>`
@@ -865,7 +882,7 @@
               <span class="prov-pill ${provCls}">${esc(provTxt)}</span>
             </div>
             <span class="emb-play-badge">${esc(tr("emb.hover", "▶ HOVER TO PLAY"))}</span>
-          </div>
+          </div>`}
           <div class="emb-body">
             <span class="sec-kicker" style="margin-bottom:2px">${esc(c.kicker)}</span>
             <h3>${esc(c.title)}</h3>
@@ -952,6 +969,7 @@
       r1lite_dual_v1: "var(--teal)",
       dual_panda_v1: "var(--sky)",
       panda_single_v1: "#a78bfa",
+      fr3_single_v1: "#f5ad58",
       so101_single_v1: "var(--amber)",
     };
 
@@ -1461,7 +1479,7 @@
       "Model-Designed Skylight & Guitar": "reel.cat.model",
       Flagship: "reel.cat.flagship",
     };
-    return map[c] ? tr(map[c], c === "Cross-Embodiment (Panda vs SO-101)" ? "Cross-Embodiment (4 Robots)" : c) : c;
+    return map[c] ? tr(map[c], c === "Cross-Embodiment (Panda vs SO-101)" ? "Cross-Embodiment" : c) : c;
   }
 
   function renderTheater(flagship, curated, opts) {
@@ -4828,6 +4846,7 @@
     else if ($("rm-play")) $("rm-play").textContent = tr("replay.play", "▶ Play");
     refreshCompareModal();
     if ($("cmd-modal") && !$("cmd-modal").hidden) renderCmdResults($("cmd-input")?.value || "");
+    window.CodebrickV4Tab?.refreshLocalized?.();
   }
 
   async function boot() {
@@ -4836,7 +4855,7 @@
     const rawHash = location.hash.replace("#", "");
     const [initialTab, initialSub] = rawHash.split("/");
     await loadBootstrap(false);
-    if (["overview", "casebank", "blueprints", "live"].includes(initialTab)) {
+    if (["overview", "casebank", "blueprints", "live", "v4", "v42"].includes(initialTab)) {
       switchTab(initialTab);
       if (initialTab === "blueprints" && initialSub) {
         window.CodebrickBlueprintsTab?.onActivate?.(decodeURIComponent(initialSub));

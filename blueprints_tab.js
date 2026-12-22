@@ -7,6 +7,8 @@
   const STORAGE_KEY = "codebrick_bp_shortlist_v1";
 
   const POOL_LABELS = {
+    v42_whitelist: "Codebrick-v4 Whitelist (1,040)",
+    v42_dataset: "BrickDojo-v4 Pure-Real (2,088)",
     crafted_microset: "Crafted Micro-Set",
     ldraw_creative: "Creative MOCs & New Sets",
     omr_hd: "Real LEGO HD",
@@ -335,12 +337,12 @@
     const byP = s.by_pool || {};
     const byS = s.by_source || {};
     const cards = [
+      { key: "v42wl", label: tr("bp.stat.v42wl", "★ V4 WHITELIST"), val: byP.v42_whitelist || 1040, sub: tr("bp.stat.v42wlSub", "Standalone complete real models"), accent: "teal", action: () => setQuickFilter({ pool: "v42_whitelist", source: "ALL", goldOnly: false, oracleOnly: false, shortlistOnly: false }) },
+      { key: "v42ds", label: tr("bp.stat.v42ds", "BRICKDOJO PURE-REAL"), val: byP.v42_dataset || 2088, sub: tr("bp.stat.v42dsSub", "Zero-leakage isolated real pool"), accent: "green", action: () => setQuickFilter({ pool: "v42_dataset", source: "ALL", goldOnly: false, oracleOnly: false, shortlistOnly: false }) },
       { key: "v3", label: tr("bp.stat.v3", "★ CASEBANK-V3"), val: byP.casebank_v3 || 0, sub: tr("bp.stat.v3sub", "300 new HD tasks · 0 ST2B"), accent: "amber", action: () => setQuickFilter({ pool: "casebank_v3", source: "ALL", goldOnly: false, oracleOnly: false, shortlistOnly: false }) },
-      { key: "crafted", label: tr("bp.stat.crafted", "CRAFTED MICRO-SETS"), val: byP.crafted_microset || 0, sub: tr("bp.stat.craftedSub", "64 Hand-crafted · 32 SO-101"), accent: "teal", action: () => setQuickFilter({ pool: "crafted_microset", source: "ALL", goldOnly: true, oracleOnly: false, shortlistOnly: false }) },
+      { key: "crafted", label: tr("bp.stat.crafted", "CRAFTED MICRO-SETS"), val: byS.crafted_microset || byP.crafted_microset || 0, sub: tr("bp.stat.craftedSub", "115 Hand-crafted real designs"), accent: "teal", action: () => setQuickFilter({ pool: "ALL", source: "crafted_microset", goldOnly: false, oracleOnly: false, shortlistOnly: false }) },
       { key: "oracle", label: tr("bp.stat.oracle", "✓ ORACLE READY"), val: s.oracle_ready_count || 0, sub: tr("bp.stat.oracleSub", "{n} Real LEGO & MOC", { n: (s.oracle_ready_omr_hd_count || 0) + (s.oracle_ready_creative_count || 0) }), accent: "green", action: () => setQuickFilter({ pool: "ALL", source: "ALL", goldOnly: false, oracleOnly: true, shortlistOnly: false }) },
-      { key: "creative", label: tr("bp.stat.creative", "CREATIVE MOC & NEW"), val: s.oracle_ready_creative_count || byP.ldraw_creative || 0, sub: tr("bp.stat.creativeSub", "Oracle Ready ({n} total)", { n: byP.ldraw_creative || 0 }), accent: "teal", action: () => setQuickFilter({ pool: "ldraw_creative", source: "ALL", goldOnly: false, oracleOnly: true, shortlistOnly: false }) },
-      { key: "omr_hd", label: tr("bp.stat.omr", "REAL LEGO OMR HD"), val: s.oracle_ready_omr_hd_count || s.gold_omr_hd_count || 0, sub: tr("bp.stat.creativeSub", "Oracle Ready ({n} total)", { n: byP.omr_hd || 0 }), accent: "teal", action: () => setQuickFilter({ pool: "omr_hd", source: "ALL", goldOnly: false, oracleOnly: true, shortlistOnly: false }) },
-      { key: "all", label: tr("bp.stat.all", "ALL ARCHIVE"), val: s.total || 0, sub: tr("bp.stat.allSub", "7 unified pools"), action: () => setQuickFilter({ pool: "ALL", source: "ALL", goldOnly: false, oracleOnly: false, shortlistOnly: false }) },
+      { key: "all", label: tr("bp.stat.all", "ALL PURE ARCHIVE"), val: s.total || 0, sub: tr("bp.stat.allSub", "0 procedural templates"), action: () => setQuickFilter({ pool: "ALL", source: "ALL", goldOnly: false, oracleOnly: false, shortlistOnly: false }) },
       { key: "star", label: tr("bp.stat.star", "★ SHORTLISTED"), val: state.shortlist.size, valId: "bp-stat-shortlist-val", sub: tr("bp.stat.starSub", "Saved in browser"), accent: "amber", action: () => setQuickFilter({ pool: "ALL", source: "ALL", goldOnly: false, oracleOnly: false, shortlistOnly: true }) },
     ];
     strip.innerHTML = cards
@@ -393,6 +395,8 @@
     let list = state.blueprints.filter((b) => {
       if (f.pool === "casebank_v3") {
         if (!b.casebank_v3) return false;
+      } else if (f.pool === "v42_whitelist" || f.pool === "v42_dataset") {
+        if (b.v42_pool !== f.pool && b.pool !== f.pool) return false;
       } else if (f.pool !== "ALL" && b.pool !== f.pool) return false;
       if (f.source !== "ALL" && b.source !== f.source) return false;
       if (f.mode !== "ALL" && b.import_mode !== f.mode) return false;
